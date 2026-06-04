@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anniversary ❤️</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;600&family=Caveat:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="music-box" id="draggable-music">
+        <div class="music-header" id="draggable-header">
+            <span>⣿ คลิกหรือลากเพื่อย้าย</span>
+        </div>
+        <p>🎵 เพลงของเรา</p>
+        <audio id="bg-music" controls loop>
+            <source src="music/Love.mp3" type="audio/mpeg">
+            เบราว์เซอร์ไม่รองรับเครื่องเล่นเพลง
+        </audio>
+    </div>
+
+    <header class="hero-section">
+        <h1 class="main-title">Happy Anniversary</h1>
+        <div class="heart-animation">❤️</div>
+        <p class="couple-names">Aom & Bank</p>
+    </header>
+
+    <nav class="nav-tabs">
+        <button class="tab-btn active" onclick="openTab(event, 'home-tab')">🏠 หน้าแรก</button>
+        <button class="tab-btn" onclick="openTab(event, 'timeline-tab')">📖 ความทรงจำ</button>
+        <button class="tab-btn" onclick="openTab(event, 'gallery-tab')">📸 อัลบั้มรูป</button>
+        <button class="tab-btn" onclick="openTab(event, 'map-tab')">📍 แผนที่ใจ</button>
+    </nav>
+
+    <div id="home-tab" class="tab-content active">
+        <section class="section container">
+            <h2 class="section-title">พวกเราคบกันมาแล้ว</h2>
+            <div id="timer">
+                <div class="time-box"><span id="days">0</span><p>วัน</p></div>
+                <div class="time-box"><span id="hours">0</span><p>ชั่วโมง</p></div>
+                <div class="time-box"><span id="minutes">0</span><p>นาที</p></div>
+                <div class="time-box"><span id="seconds">0</span><p>วินาที</p></div>
+            </div>
+            <p class="love-quote">"ขอบคุณที่เป็นความสุขและรอยยิ้มให้กันในทุกๆ วันนะ รักเธอที่สุดเลย" 💕</p>
+        </section>
+    </div>
+
+    <div id="timeline-tab" class="tab-content">
+        <section class="section container">
+            <h2 class="section-title">Timeline เรื่องราวของเรา</h2>
+            <div class="upload-zone">
+                <button class="upload-btn" onclick="openModal('timeline')">📖 เพิ่มเรื่องราวความทรงจำ</button>
+            </div>
+            <div class="timeline" id="timeline-container"></div>
+        </section>
+    </div>
+
+    <div id="gallery-tab" class="tab-content">
+        <section class="section container">
+            <h2 class="section-title">อัลบั้มรูปคู่สุดหวาน</h2>
+            <div class="upload-zone">
+                <button class="upload-btn" onclick="openModal('gallery')">➕ เพิ่มรูปคู่ของเรา</button>
+            </div>
+            <div class="gallery-grid" id="gallery-container"></div>
+        </section>
+    </div>
+
+    <div id="map-tab" class="tab-content">
+        <section class="section container">
+            <h2 class="section-title">แผนที่ความทรงจำ 📍</h2>
+            <p class="sub-text" style="margin-bottom: 20px;">ปักหมุดสถานที่เดทที่เราเคยไปสร้างความทรงจำร่วมกัน</p>
+            <div class="upload-zone">
+                <button class="upload-btn" onclick="openModal('map')">📍 ปักหมุดสถานที่ใหม่</button>
+            </div>
+            <div class="map-gallery-grid" id="map-container"></div>
+        </section>
+    </div>
+
+    <input type="file" id="hidden-file-input" accept="image/*" style="display: none;">
+
+    <div class="custom-modal" id="love-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-title">บันทึกความทรงจำ ❤️</h3>
+                <button class="close-modal-btn" onclick="closeModal()">×</button>
+            </div>
+            <div class="modal-body">
+                <div id="form-timeline" class="modal-form-group">
+                    <label>📅 วันที่ / ช่วงเวลาความทรงจำ</label>
+                    <input type="text" id="input-timeline-date" placeholder="เช่น 14 มกราคม 2567, วันวาเลนไทน์">
+                    <label>✍️ เรื่องราวประทับใจ</label>
+                    <textarea id="input-timeline-story" placeholder="พิมพ์เรื่องราวซึ้งๆ ในวันนั้น..." rows="4"></textarea>
+                </div>
+                <div id="form-gallery" class="modal-form-group">
+                    <label>🖼️ เลือกรูปภาพคู่</label>
+                    <button class="modal-select-file-btn" onclick="triggerFileInput()">📁 เลือกไฟล์รูปภาพ</button>
+                    <span id="file-status-gallery" class="file-status">ยังไม่ได้เลือกรูปภาพ</span>
+                    <label>📝 ข้อความบรรยายรูปภาพ</label>
+                    <input type="text" id="input-gallery-caption" placeholder="เช่น เดทแรกของเรา, รอยยิ้มของเธอ">
+                </div>
+                <div id="form-map" class="modal-form-group">
+                    <label>🖼️ เลือกรูปภาพสถานที่</label>
+                    <button class="modal-select-file-btn" onclick="triggerFileInput()">📁 เลือกไฟล์รูปภาพ</button>
+                    <span id="file-status-map" class="file-status">ยังไม่ได้เลือกรูปภาพ</span>
+                    <label>🏙️ จังหวัด / เมือง / สถานที่ตั้ง</label>
+                    <input type="text" id="input-map-province" placeholder="เช่น ชลบุรี, สยามพารากอน">
+                    <label>📍 ชื่อสถานที่เดท</label>
+                    <input type="text" id="input-map-name" placeholder="เช่น คาเฟ่ริมน้ำ, ร้านเนื้อย่าง">
+                    <label>👩‍❤️‍👨 ความทรงจำสั้นๆ ณ ที่แห่งนี้</label>
+                    <textarea id="input-map-desc" placeholder="พิมพ์สิ่งประทับใจตอนไปที่นี่ด้วยกัน..." rows="3"></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-btn cancel-btn" onclick="closeModal()">ยกเลิก</button>
+                <button class="modal-btn save-btn" onclick="handleModalSave()">บันทึกความทรงจำ ✨</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="custom-alert-modal" id="alert-modal">
+        <div class="alert-content">
+            <div class="alert-icon" id="alert-icon">🌸</div>
+            <p class="alert-message" id="alert-message">ข้อความแจ้งเตือน</p>
+            <div class="alert-footer" id="alert-footer-buttons">
+                </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>อยู่เป็นความสุขของกันและกันแบบนี้ไปตลอดเลยนะ 💕</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
